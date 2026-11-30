@@ -2,6 +2,10 @@
 
 This project follows [Semantic Versioning](https://semver.org/). Before 1.0.0, minor releases may include breaking changes.
 
+## 0.1.1
+
+- Publish releases through npm trusted publishing. No changes to the library.
+
 ## 0.1.0
 
 First release, derived from the MKV reader in Montage Subtitle Translator.
