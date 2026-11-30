@@ -1,0 +1,13 @@
+﻿WEBVTT
+
+STYLE
+::cue { color: yellow; }
+
+intro
+00:00:01.000 --> 00:00:02.000 line:0 align:start
+With identifier and settings
+
+NOTE a comment before the second cue
+
+00:00:03.000 --> 00:00:04.000
+Plain <b>bold</b>

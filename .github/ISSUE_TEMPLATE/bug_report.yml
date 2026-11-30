@@ -1,0 +1,21 @@
+name: Bug report
+description: Report incorrect output, an unexpected error or a crash
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Describe the actual and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: File details
+      description: Codec ID, the program that created the file, and `mkvmerge -J` output. Remove private information and do not attach copyrighted content.
+      render: shell
+  - type: input
+    attributes:
+      label: Environment
+      description: mkv-subs version, browser or Node.js version, and bundler.
+    validations:
+      required: true

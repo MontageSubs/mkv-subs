@@ -1,0 +1,12 @@
+# Changelog
+
+This project follows [Semantic Versioning](https://semver.org/). Before 1.0.0, minor releases may include breaking changes.
+
+## 0.1.0
+
+First release, derived from the MKV reader in Montage Subtitle Translator.
+
+- Extraction of SRT, ASS, SSA and WebVTT subtitles from Matroska and WebM.
+- `auto`, `scan` and `sampled` extraction modes.
+- Browser support with parallel Web Workers, and a file source for Node.js.
+- Typed errors and per-track failure reporting.

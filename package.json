@@ -1,0 +1,64 @@
+{
+  "name": "mkv-subs",
+  "version": "0.1.0",
+  "description": "Extract subtitles from MKV (Matroska) and WebM files in browsers and Node.js.",
+  "keywords": [
+    "mkv",
+    "matroska",
+    "webm",
+    "subtitles",
+    "subtitle-extractor",
+    "extract-subtitles",
+    "mkv-subtitles",
+    "srt",
+    "ass",
+    "ssa",
+    "webvtt",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "MontageSubs (https://github.com/MontageSubs)",
+  "homepage": "https://github.com/MontageSubs/mkv-subs#readme",
+  "bugs": "https://github.com/MontageSubs/mkv-subs/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MontageSubs/mkv-subs.git"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/reading/workers/scanWorker.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && tsc -p test/types && node --test test/*.test.js",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "~5.9"
+  },
+  "types": "./dist/index.d.ts"
+}
