@@ -251,3 +251,15 @@ test("indexed reads issue no further requests after a source error", async () =>
   await new Promise((resolve) => setTimeout(resolve, 50));
   assert.equal(reads, settled);
 });
+
+test("an incomplete index is rejected before it moves the progress", async () => {
+  const clusters = Array.from({ length: 40 }, (_, index) => cluster(1000 * (index + 1), simpleBlock({ track: 1, time: 0, frames: [`line ${index}`] })));
+  const relative = clusters[0].indexOf(Buffer.from([0xa3])) - 12;
+  const cues = Array.from({ length: 20 }, (_, index) => ({ track: 1, cluster: index, relative }));
+  const progress = [];
+  const mkv = await openMkv(blobOf({ tracks: [{ number: 1 }], clusters, cues, tags: [frameCountTag(101, 40)] }));
+  const result = await mkv.extract({ workers: 0, onProgress: (fraction) => progress.push(fraction) });
+  assert.equal(result.method, "scan");
+  assert.equal(result.subtitles[0].cueCount, 40);
+  assert.ok(progress[0] < 0.04, `progress started at ${progress[0]}`);
+});

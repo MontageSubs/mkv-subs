@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/). Before 1.0.0, minor releases may include breaking changes.
 
+## 0.1.2
+
+- Reject an incomplete index before reading it, so progress no longer stalls at the end while the file is scanned.
+- Expand package keywords.
+
 ## 0.1.1
 
 - Publish releases through npm trusted publishing. No changes to the library.

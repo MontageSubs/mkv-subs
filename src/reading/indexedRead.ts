@@ -98,6 +98,17 @@ async function readAllReferences(window: FileWindow, plan: ReadPlan, index: CueI
   return frames;
 }
 
+function countReferences(index: CueIndex): Map<number, number> {
+  const counts = new Map<number, number>();
+  for (const references of index.referencesByCluster.values()) {
+    for (const track of references.values()) counts.set(track, (counts.get(track) ?? 0) + 1);
+  }
+  return counts;
+}
+
+const matchesDeclared = (declared: ReadonlyMap<number, number>, countOf: (track: number) => number | undefined): boolean =>
+  [...declared].every(([track, expected]) => (countOf(track) ?? 0) === expected);
+
 async function attemptIndexedRead(window: FileWindow, plan: ReadPlan, onProgress: ProgressListener): Promise<FrameRead | null> {
   const { cuesOffset } = plan.layout;
   if (cuesOffset === null) return null;
@@ -107,12 +118,14 @@ async function attemptIndexedRead(window: FileWindow, plan: ReadPlan, onProgress
   if (!body) return null;
   const index = parseCueIndex(body, plan.wantedTracks);
   if (index.hasUnpositionedWantedCue || !index.referencesByCluster.size) return null;
-  if (!declared && !await sampledClustersMatch(window, plan, index)) return null;
+  if (declared) {
+    const referenced = countReferences(index);
+    if (!matchesDeclared(declared, (track) => referenced.get(track))) return null;
+  } else if (!await sampledClustersMatch(window, plan, index)) return null;
   const frames = await readAllReferences(window, plan, index, onProgress);
   if (!frames) return null;
   if (!declared) return { frames, method: "sampled-index" };
-  const isComplete = [...declared].every(([track, count]) => (frames.get(track)?.length ?? 0) === count);
-  return isComplete ? { frames, method: "index" } : null;
+  return matchesDeclared(declared, (track) => frames.get(track)?.length) ? { frames, method: "index" } : null;
 }
 
 export async function readViaIndex(window: FileWindow, plan: ReadPlan, onProgress: ProgressListener): Promise<FrameRead | null> {
